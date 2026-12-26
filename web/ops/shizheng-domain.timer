@@ -1,0 +1,7 @@
+[Unit]
+Description=Check website DNS until both HTTPS hosts are ready
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=3min
+[Install]
+WantedBy=timers.target

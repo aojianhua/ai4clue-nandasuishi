@@ -1,0 +1,7 @@
+[Unit]
+Description=Activate HTTPS when the AI4Clue domain resolves
+After=network-online.target nginx.service
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/shizheng-domain.env
+ExecStart=/usr/bin/python3 /opt/shizheng/site/ops/domain.py

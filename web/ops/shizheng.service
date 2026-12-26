@@ -1,0 +1,22 @@
+[Unit]
+Description=Shizheng public evidence library
+After=network.target
+[Service]
+User=shizheng
+Group=shizheng
+EnvironmentFile=/etc/shizheng.env
+EnvironmentFile=-/etc/shizheng-domain.env
+Environment=ARCHIVE_DB=/var/lib/shizheng
+WorkingDirectory=/opt/shizheng/site
+ExecStart=/opt/shizheng/runtime/bin/gunicorn --workers 2 --threads 2 --timeout 30 --bind 127.0.0.1:18497 app:app
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/shizheng
+PrivateTmp=true
+PrivateDevices=true
+MemoryMax=540M
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+[Unit]
+Description=Renew IP certificate for Shizheng
+[Service]
+Type=oneshot
+ExecStart=/opt/shizheng/runtime/bin/certbot renew --quiet --config-dir /etc/shizheng-acme --work-dir /var/lib/shizheng-cert --logs-dir /var/log/shizheng-cert --deploy-hook "systemctl reload nginx"
